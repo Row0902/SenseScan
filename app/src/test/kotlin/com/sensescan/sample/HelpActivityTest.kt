@@ -115,7 +115,7 @@ class HelpActivityTest {
         val activity = index()
 
         val title = view(activity, "helpTitleHeading") as? TextView
-        assertEquals("How to use SenseScan", title?.text?.toString())
+        assertEquals("How to use Ariadna", title?.text?.toString())
         assertTrue(title != null && ViewCompat.isAccessibilityHeading(title))
 
         val icon = assertNotNull(view(activity, "appIcon") as? ImageView, "the icon is on the screen")
@@ -303,7 +303,7 @@ class HelpActivityTest {
             ),
             listOf("3 codes found. Choose one.", "Link to example.com, QR code", "Accept and go back", "Scan again"),
             listOf(
-                "Read code from an image", "Read with SenseScan", "Read code from the clipboard",
+                "Read code from an image", "Read with Ariadna", "Read code from the clipboard",
                 "Paste from clipboard", "There is no image on the clipboard.", "No code found in the image.",
                 "Choose another image or file", "Choose from gallery", "Choose a file", "Copy", "Could not open the shared file.",
             ),
@@ -335,7 +335,7 @@ class HelpActivityTest {
                 "Look up products on the internet",
                 "Sends the barcode number to Open Food Facts and its sister databases (beauty, pet food and other products) to name the product. Spanish medicines are looked up in CIMA (AEMPS) by their national code.",
             ),
-            listOf("TalkBack", "\"How to use SenseScan\"", "\"Next\"", "braille", "Test vibration"),
+            listOf("TalkBack", "\"How to use Ariadna\"", "\"Next\"", "braille", "Test vibration"),
         ),
     )
 
@@ -436,7 +436,7 @@ class HelpActivityTest {
                 "Escanear de nuevo",
             ),
             listOf(
-                "Leer código de una imagen", "Leer con SenseScan", "Leer código del portapapeles",
+                "Leer código de una imagen", "Leer con Ariadna", "Leer código del portapapeles",
                 "Pegar del portapapeles", "No hay ninguna imagen en el portapapeles.",
                 "No se encontró ningún código en la imagen.", "Elegir otra imagen o archivo", "Elegir de la galería", "Elegir un archivo", "Copiar", "No se pudo abrir el archivo compartido.",
             ),
@@ -468,7 +468,7 @@ class HelpActivityTest {
                 "Buscar productos en internet",
                 "Envía el número del código de barras a Open Food Facts y a sus bases hermanas (cosméticos, comida para mascotas y otros productos) para identificar el producto. Los medicamentos españoles se buscan en CIMA (AEMPS) por su código nacional.",
             ),
-            listOf("TalkBack", "\"Cómo usar SenseScan\"", "\"Siguiente\"", "braille", "Probar vibración"),
+            listOf("TalkBack", "\"Cómo usar Ariadna\"", "\"Siguiente\"", "braille", "Probar vibración"),
         ),
     )
 

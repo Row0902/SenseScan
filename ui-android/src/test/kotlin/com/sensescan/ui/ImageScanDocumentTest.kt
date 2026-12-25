@@ -308,7 +308,7 @@ class ImageScanDocumentTest {
         fake.runPosted()
 
         assertEquals(
-            "No code found. This document has form fields SenseScan cannot read yet, and a code may be inside them. If you have it printed, scan it with the camera.",
+            "No code found. This document has form fields Ariadna cannot read yet, and a code may be inside them. If you have it printed, scan it with the camera.",
             outcomeText(activity),
         )
     }

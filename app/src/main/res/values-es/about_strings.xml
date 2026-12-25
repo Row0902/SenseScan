@@ -5,7 +5,7 @@
     <string name="about_description">Un escáner accesible de códigos de barras y códigos QR. También lee códigos Data Matrix (GS1) de medicamentos y productos, con la fecha de vencimiento y el lote. El sonido, la vibración y la voz guían la cámara hasta el código, y el resultado se anuncia con palabras.</string>
 
     <string name="about_license_heading">Licencia</string>
-    <string name="about_license_text">SenseScan se distribuye bajo la Licencia Apache 2.0.</string>
+    <string name="about_license_text">Ariadna se distribuye bajo la Licencia Apache 2.0, derivada de SenseScan de Martín Baldassarre.</string>
     <string name="about_license_button">Leer la licencia completa en línea</string>
     <string name="about_link_role">Enlace</string>
 
@@ -18,7 +18,7 @@
     <string name="about_third_party_note">Cada componente conserva su propia licencia.</string>
 
     <string name="about_privacy_heading">Privacidad</string>
-    <string name="about_privacy_p1">Los códigos se leen en tu teléfono. SenseScan no tiene analíticas ni seguimiento, y nunca escribe en el registro del dispositivo lo que escaneas.</string>
+    <string name="about_privacy_p1">Los códigos se leen en tu teléfono. Ariadna no tiene analíticas ni seguimiento, y nunca escribe en el registro del dispositivo lo que escaneas.</string>
     <string name="about_privacy_p2">La búsqueda de productos viene apagada. Cuando la activas en Configuración, solo el número del código de barras se envía a Open Food Facts, o el código nacional de un medicamento español a CIMA (AEMPS), por https. La búsqueda de productos no envía nada mientras está apagada. Los productos que buscaste se guardan en este teléfono por 30 días, nunca se incluyen en copias de seguridad y puedes borrarlos en Configuración con Borrar datos guardados.</string>
     <string name="about_privacy_policy_button">Política de privacidad</string>
     <string name="about_privacy_policy_url">https://martinbalda.github.io/sensescan-privacy/es.html</string>

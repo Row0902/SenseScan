@@ -60,7 +60,7 @@ class FirstStepsActivityTest {
         val activity = fromIndex()
 
         val title = activity.findViewById<TextView>(R.id.firstStepsTitleHeading)
-        assertEquals("First steps in SenseScan", title.text.toString())
+        assertEquals("First steps in Ariadna", title.text.toString())
         assertTrue(ViewCompat.isAccessibilityHeading(title), "the title is a heading")
         assertEquals(
             listOf(
@@ -80,7 +80,7 @@ class FirstStepsActivityTest {
     fun `the title and the six numbered steps are headings in order in Spanish`() {
         val activity = fromIndex()
 
-        assertEquals("Primeros pasos en SenseScan", activity.findViewById<TextView>(R.id.firstStepsTitleHeading).text.toString())
+        assertEquals("Primeros pasos en Ariadna", activity.findViewById<TextView>(R.id.firstStepsTitleHeading).text.toString())
         assertEquals(
             listOf(
                 "1. Escanear con la cámara",
@@ -104,13 +104,13 @@ class FirstStepsActivityTest {
                     "continuous vibration, keep the phone still.",
                 "If it is your first time, practice to learn what the sounds and vibrations mean before you scan.",
                 "If you have a photo, a screenshot or a document with a code, choose \"Read code from an image or file\". " +
-                    "You can also share it from another app and choose \"Read with SenseScan\".",
-                "SenseScan tells you what the code is in one sentence, for example \"Link to example.com, QR code\". If a " +
+                    "You can also share it from another app and choose \"Read with Ariadna\".",
+                "Ariadna tells you what the code is in one sentence, for example \"Link to example.com, QR code\". If a " +
                     "link looks suspicious, it warns you. The details are further down.",
                 "Some results have buttons, such as \"Open link\" or \"Add to contacts\". Nothing happens until you tap " +
                     "one, and each action ends in a screen or a dialog where you decide.",
                 "In \"Settings\" you adjust the sounds, the vibration and the voice. To learn more about each topic, open " +
-                    "\"How to use SenseScan\" on the home screen.",
+                    "\"How to use Ariadna\" on the home screen.",
             ),
             paragraphs(fromIndex()),
         )
@@ -126,13 +126,13 @@ class FirstStepsActivityTest {
                     "posición\" y sientas una vibración continua, mantén quieto el teléfono.",
                 "Si es tu primera vez, practica para aprender qué significan los sonidos y las vibraciones antes de escanear.",
                 "Si tienes una foto, una captura o un documento con un código, elige \"Leer código de una imagen o archivo\". " +
-                    "También puedes compartirlo desde otra app y elegir \"Leer con SenseScan\".",
-                "SenseScan te dice qué es el código con una frase, por ejemplo \"Enlace a example.com, código QR\". Si un " +
+                    "También puedes compartirlo desde otra app y elegir \"Leer con Ariadna\".",
+                "Ariadna te dice qué es el código con una frase, por ejemplo \"Enlace a example.com, código QR\". Si un " +
                     "enlace parece sospechoso, te avisa. Más abajo están los detalles.",
                 "Algunos resultados tienen botones, como \"Abrir enlace\" o \"Agregar a contactos\". No pasa nada hasta que " +
                     "tocas uno, y cada acción termina en una pantalla o un diálogo donde decides tú.",
                 "En \"Configuración\" ajustas los sonidos, la vibración y la voz. Para saber más de cada tema, abre " +
-                    "\"Cómo usar SenseScan\" en la pantalla de inicio.",
+                    "\"Cómo usar Ariadna\" en la pantalla de inicio.",
             ),
             paragraphs(fromIndex()),
         )

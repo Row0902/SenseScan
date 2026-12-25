@@ -41,11 +41,11 @@ class ScreenTitleOnEntryTest {
     fun `each screen announces its English name on an English phone`() {
         assertEquals(
             mapOf(
-                "MainActivity" to "SenseScan",
+                "MainActivity" to "Ariadna",
                 "PracticeActivity" to "Practice sounds and vibrations",
-                "HelpActivity" to "How to use SenseScan",
+                "HelpActivity" to "How to use Ariadna",
                 "GuideTopicActivity" to "Scanning with the camera",
-                "FirstStepsActivity" to "First steps in SenseScan",
+                "FirstStepsActivity" to "First steps in Ariadna",
                 "AboutActivity" to "About",
             ),
             titlesOfEveryScreen(),
@@ -58,11 +58,11 @@ class ScreenTitleOnEntryTest {
 
         assertEquals(
             mapOf(
-                "MainActivity" to "SenseScan",
+                "MainActivity" to "Ariadna",
                 "PracticeActivity" to "Practicar sonidos y vibraciones",
-                "HelpActivity" to "Cómo usar SenseScan",
+                "HelpActivity" to "Cómo usar Ariadna",
                 "GuideTopicActivity" to "Escanear con la cámara",
-                "FirstStepsActivity" to "Primeros pasos en SenseScan",
+                "FirstStepsActivity" to "Primeros pasos en Ariadna",
                 "AboutActivity" to "Acerca de",
             ),
             titlesOfEveryScreen(),
@@ -76,11 +76,11 @@ class ScreenTitleOnEntryTest {
 
         assertEquals(
             mapOf(
-                "MainActivity" to "SenseScan",
+                "MainActivity" to "Ariadna",
                 "PracticeActivity" to "Practice sounds and vibrations",
-                "HelpActivity" to "How to use SenseScan",
+                "HelpActivity" to "How to use Ariadna",
                 "GuideTopicActivity" to "Scanning with the camera",
-                "FirstStepsActivity" to "First steps in SenseScan",
+                "FirstStepsActivity" to "First steps in Ariadna",
                 "AboutActivity" to "About",
             ),
             titlesOfEveryScreen(),

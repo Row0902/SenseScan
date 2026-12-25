@@ -67,7 +67,7 @@
 
     <!-- Modo compartido, activado a través de ImageScanActivity.intentForSharedImage. -->
     <string name="sensescan_image_scan_copy_button">Copiar</string>
-    <string name="sensescan_clipboard_label">SenseScan</string>
+    <string name="sensescan_clipboard_label">Ariadna</string>
     <string name="sensescan_copy_wifi_password">Contraseña: %1$s</string>
     <!-- "Mostrar contraseña" en un resultado Wi-Fi abre un diálogo; el título nombra la red. -->
     <string name="sensescan_action_show_wifi_password">Mostrar contraseña</string>

@@ -84,7 +84,7 @@ class AboutDeviceInfoTest {
 
         val clipboard = activity.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
         val copied = clipboard.primaryClip!!.getItemAt(0).text.toString()
-        assertTrue(copied.startsWith("SenseScan ${BuildConfig.VERSION_NAME} (code ${BuildConfig.VERSION_CODE})"), copied)
+        assertTrue(copied.startsWith("Ariadna ${BuildConfig.VERSION_NAME} (code ${BuildConfig.VERSION_CODE})"), copied)
         assertTrue(copied.contains("App language: "), copied)
         lines(activity).forEach { assertTrue(copied.contains(it.text), "copied: ${it.text}") }
         val status = view(activity, "aboutStatusText") as TextView

@@ -17,7 +17,7 @@ android {
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "io.github.martinbalda.sensescan"
+        applicationId = "io.github.row0902.ariadna"
         minSdk = 26
         targetSdk = 36
         versionCode = 15

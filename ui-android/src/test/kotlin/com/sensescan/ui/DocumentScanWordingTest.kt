@@ -75,11 +75,11 @@ class DocumentScanWordingTest {
     @Test
     fun `no code in a pdf with form fields says a code may be inside them`() {
         assertEquals(
-            "No code found. This document has form fields SenseScan cannot read yet, and a code may be inside them. If you have it printed, scan it with the camera.",
+            "No code found. This document has form fields Ariadna cannot read yet, and a code may be inside them. If you have it printed, scan it with the camera.",
             documentNoCodeMessage(resources, itemsScanned = 1, hasFormFields = true),
         )
         assertEquals(
-            "No se encontró ningún código. El documento tiene campos de formulario que SenseScan todavía no puede leer, y un código podría estar ahí. Si lo tienes impreso, escanéalo con la cámara.",
+            "No se encontró ningún código. El documento tiene campos de formulario que Ariadna todavía no puede leer, y un código podría estar ahí. Si lo tienes impreso, escanéalo con la cámara.",
             documentNoCodeMessage(spanish(), itemsScanned = 1, hasFormFields = true),
         )
     }
