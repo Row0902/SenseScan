@@ -1,4 +1,5 @@
 pluginManagement {
+    includeBuild("build-logic")
     repositories {
         google()
         mavenCentral()
@@ -16,6 +17,9 @@ dependencyResolutionManagement {
 
 rootProject.name = "SenseScan"
 
+enableFeaturePreview("TYPESAFE_PROJECT_ACCESSORS")
+
+include(":core:design-system")
 include(":guidance-core")
 include(":feedback-android")
 include(":scanner-android")

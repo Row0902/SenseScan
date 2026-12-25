@@ -1,7 +1,7 @@
 # Ariadna Engineering Contract
 
 > **Status**: Active / Canonical
-> **Scope**: Android modules (`:design-system`, `:ui-android`, `:scanner-android`, `:feedback-android`, `:app`) and shared core (`:guidance-core`). Not covered yet: `ios/` (after Phase 6) and `proxy/`.
+> **Scope**: Android modules (`:core:design-system`, `:ui-android`, `:scanner-android`, `:feedback-android`, `:app`) and shared core (`:guidance-core`). Not covered yet: `ios/` (after Phase 6) and `proxy/`.
 > **Stack profile**: Kotlin Multiplatform + Android Gradle (derived from doctrine and CI; no prebuilt Kotlin profile).
 
 ## Provenance
