@@ -8,6 +8,9 @@ const XML_ALL_CAPS_PATTERN = /android:textAllCaps\s*=\s*"true"|name\s*=\s*"(?:an
 
 const FORBIDDEN_DS_GRADLE_REFS = [
   ':guidance-core',
+  ':core:domain',
+  ':core:scanner',
+  ':core:feedback',
   ':scanner-android',
   ':feedback-android',
   ':ui-android',
@@ -24,6 +27,7 @@ const FORBIDDEN_DS_IMPORT_PATTERNS = [
   /^import\s+com\.sensescan\.scanner\b/,
   /^import\s+com\.sensescan\.feedback\b/,
   /^import\s+com\.sensescan\.ui\b/,
+  /^import\s+(?:com\.ariadna|io\.github\.row0902\.ariadna)\.(?:domain|scanner|feedback|ui)\b/,
   /^import\s+androidx\.lifecycle\.ViewModel\b/,
   /^import\s+androidx\.camera\b/,
   /^import\s+com\.google\.mlkit\b/,
@@ -117,50 +121,56 @@ export function checkR05(rootDir) {
 
 export function checkR06(rootDir) {
   const errors = [];
-  const dsDir = path.join(rootDir, 'design-system');
-  if (!fs.existsSync(dsDir)) return errors;
+  const dsDirs = ['core/design-system', 'design-system']
+    .map((rel) => ({ rel, full: path.join(rootDir, rel) }))
+    .filter((entry) => fs.existsSync(entry.full));
 
-  const dsGradle = path.join(dsDir, 'build.gradle.kts');
-  if (fs.existsSync(dsGradle)) {
-    const content = fs.readFileSync(dsGradle, 'utf8');
-    for (const forbidden of FORBIDDEN_DS_GRADLE_REFS) {
-      if (content.includes(forbidden)) {
-        errors.push(`design-system/build.gradle.kts must not depend on "${forbidden}"`);
-      }
-    }
-  }
-
-  const dsKtFiles = walkFiles(path.join(dsDir, 'src'), (full) => {
-    const rel = relPosix(rootDir, full);
-    return rel.endsWith('.kt') && /\/src\/[^/]*[Mm]ain\/kotlin\//.test(`/${rel}`);
-  });
-  for (const full of dsKtFiles) {
-    const rel = relPosix(rootDir, full);
-    readLines(full).forEach((line, idx) => {
-      const trimmed = line.trim();
-      for (const pat of FORBIDDEN_DS_IMPORT_PATTERNS) {
-        if (pat.test(trimmed)) {
-          errors.push(`${rel}:${idx + 1} forbidden dependency import in :design-system: "${trimmed}"`);
+  for (const { rel: dsRel, full: dsDir } of dsDirs) {
+    const dsGradle = path.join(dsDir, 'build.gradle.kts');
+    if (fs.existsSync(dsGradle)) {
+      const content = fs.readFileSync(dsGradle, 'utf8');
+      for (const forbidden of FORBIDDEN_DS_GRADLE_REFS) {
+        if (content.includes(forbidden)) {
+          errors.push(`${dsRel}/build.gradle.kts must not depend on "${forbidden}"`);
         }
       }
+    }
+
+    const dsKtFiles = walkFiles(path.join(dsDir, 'src'), (full) => {
+      const rel = relPosix(rootDir, full);
+      return rel.endsWith('.kt') && /\/src\/[^/]*[Mm]ain\/kotlin\//.test(`/${rel}`);
     });
+    for (const full of dsKtFiles) {
+      const rel = relPosix(rootDir, full);
+      readLines(full).forEach((line, idx) => {
+        const trimmed = line.trim();
+        for (const pat of FORBIDDEN_DS_IMPORT_PATTERNS) {
+          if (pat.test(trimmed)) {
+            errors.push(`${rel}:${idx + 1} forbidden dependency import in :core:design-system: "${trimmed}"`);
+          }
+        }
+      });
+    }
   }
   return errors;
 }
 
 export function checkR07(rootDir) {
   const errors = [];
-  const featureKtFiles = walkFiles(rootDir, (full) => {
+  const mainKtFiles = walkFiles(rootDir, (full) => {
     const rel = relPosix(rootDir, full);
-    return !rel.startsWith('design-system/') && rel.endsWith('.kt') && /\/src\/[^/]*[Mm]ain\/kotlin\//.test(`/${rel}`);
+    return rel.endsWith('.kt') && /\/src\/[^/]*[Mm]ain\/kotlin\//.test(`/${rel}`);
   });
 
-  for (const full of featureKtFiles) {
+  for (const full of mainKtFiles) {
     const rel = relPosix(rootDir, full);
+    const isTokenPrimitiveFile =
+      (rel.startsWith('core/design-system/') || rel.startsWith('design-system/')) &&
+      rel.includes('/tokens/');
     const lines = readLines(full);
     const isComposable = lines.some((l) => l.includes('@Composable'));
     lines.forEach((line, idx) => {
-      if (RAW_COLOR_HEX_PATTERN.test(line)) {
+      if (!isTokenPrimitiveFile && RAW_COLOR_HEX_PATTERN.test(line)) {
         errors.push(`${rel}:${idx + 1} raw Compose hex color literal found; use AriadnaTheme tokens`);
       }
       if (!isComposable) return;

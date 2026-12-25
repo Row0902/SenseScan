@@ -74,9 +74,9 @@ jobs:
 
       - name: Test every module
         run: >-
-          ./gradlew :guidance-core:jvmTest :scanner-android:testDebugUnitTest
-          :feedback-android:testDebugUnitTest :ui-android:testDebugUnitTest
-          :app:testDebugUnitTest --continue
+          ./gradlew :core:design-system:testDebugUnitTest :guidance-core:jvmTest
+          :scanner-android:testDebugUnitTest :feedback-android:testDebugUnitTest
+          :ui-android:testDebugUnitTest :app:testDebugUnitTest --continue
 
       - name: Build the debug app and run lint
-        run: ./gradlew :app:assembleDebug :ui-android:lintDebug :app:lintDebug
+        run: ./gradlew :core:design-system:lintDebug :app:assembleDebug :ui-android:lintDebug :app:lintDebug

@@ -120,6 +120,18 @@ test('R05 enforces 400-line ceiling and tightening ratchet', () => {
   }
 });
 
+test('R06 fails when :core:design-system imports ViewModel or :guidance-core', () => {
+  const dir = makeTempFixture();
+  try {
+    write(dir, 'core/design-system/src/main/kotlin/com/ariadna/ds/Bad.kt', 'import androidx.lifecycle.ViewModel\nclass Bad\n');
+    assert.equal(ruleResult(runContractChecks(dir), 'R06').passed, false);
+    write(dir, 'core/design-system/src/main/kotlin/com/ariadna/ds/Bad.kt', 'import com.sensescan.guidance.content.ScannedContent\nclass Bad\n');
+    assert.equal(ruleResult(runContractChecks(dir), 'R06').passed, false);
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+});
+
 test('R06 fails when :design-system imports ViewModel or :guidance-core', () => {
   const dir = makeTempFixture();
   try {
