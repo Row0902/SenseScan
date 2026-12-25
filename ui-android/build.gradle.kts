@@ -2,12 +2,15 @@ import java.util.Properties
 
 plugins {
     alias(libs.plugins.androidLibrary)
-    alias(libs.plugins.kotlinAndroid)
 }
 
 android {
     namespace = "com.sensescan.ui"
-    compileSdk = 36
+    compileSdk {
+        version = release(37) {
+            minorApiLevel = 1
+        }
+    }
 
     defaultConfig {
         minSdk = 26
@@ -72,7 +75,10 @@ android {
 }
 
 kotlin {
-    jvmToolchain(17)
+    jvmToolchain(25)
+    compilerOptions {
+        jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17)
+    }
 }
 
 dependencies {
@@ -91,7 +97,8 @@ dependencies {
     // ScanActivity's PreviewView field is private, so this stays implementation, not api.
     implementation(libs.androidx.camera.view)
 
-    testImplementation(kotlin("test"))
+    testImplementation(kotlin("test-junit"))
+    testImplementation(libs.junit)
     // JVM tests for the Android glue (ContentActions, contract parsing, wording
     // and detail lines) that need a real android.content.Intent/Resources rather than
     // a hand-rolled fake.

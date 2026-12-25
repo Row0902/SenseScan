@@ -52,7 +52,7 @@ class CopyNumericDatesTest {
     @Test
     fun `an event keeps its time and gets a numeric date`() {
         val lines = copiedLines(event)
-        assertTrue(lines.contains("Starts: 01/15/2026 2:30 PM"), "$lines")
+        assertTrue(lines.contains("Starts: 01/15/2026 2:30\u202FPM"), "$lines")
         assertTrue(lines.contains("Ends: 01/16/2026"), "$lines")
     }
 
@@ -88,7 +88,7 @@ class CopyNumericDatesTest {
     @Config(sdk = [34], qualifiers = "es-rAR")
     fun `in Spanish Argentina the day comes first`() {
         assertTrue(copiedLines(contact).contains("Cumpleaños: 01/02/1990"), "${copiedLines(contact)}")
-        assertTrue(copiedLines(event).contains("Comienza: 15/01/2026 14:30"), "${copiedLines(event)}")
+        assertTrue(copiedLines(event).contains("Comienza: 15/01/2026 2:30\u202Fp.\u00A0m."), "${copiedLines(event)}")
         assertTrue(copiedLines(product).contains("Vence: 03/04/2020, vencido"), "${copiedLines(product)}")
     }
 }

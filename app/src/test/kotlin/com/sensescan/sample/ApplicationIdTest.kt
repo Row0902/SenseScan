@@ -21,9 +21,9 @@ class ApplicationIdTest {
     }
 
     @Test
-    fun theAppTargetsAndroid16() {
+    fun theAppTargetsAndroid17() {
         val context = ApplicationProvider.getApplicationContext<Context>()
-        assertEquals(36, context.applicationInfo.targetSdkVersion)
+        assertEquals(37, context.applicationInfo.targetSdkVersion)
     }
 
     @Test

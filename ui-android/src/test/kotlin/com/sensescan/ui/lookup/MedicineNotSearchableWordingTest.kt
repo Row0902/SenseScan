@@ -38,6 +38,7 @@ class MedicineNotSearchableWordingTest {
     fun `it leaves the code with no name, so a name is offered, and it names nothing`() {
         assertTrue(lookupResultHasNoName(result))
         assertEquals(null, productNameFor(resources, result))
-        assertFalse(result is ProductLookupResult.Resolved)
+        val lookup: ProductLookupResult = result
+        assertFalse(lookup is ProductLookupResult.Resolved)
     }
 }

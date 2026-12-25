@@ -9,7 +9,7 @@
 | Field | Value |
 | :--- | :--- |
 | Profile | Kotlin Multiplatform + Android Gradle |
-| Toolchain observed | Kotlin `2.2.21`, AGP `8.13.2`, Gradle `8.14.5`, `jvmToolchain(17)`, `compileSdk 36`, `minSdk 26`; host `java` OpenJDK `21.0.13.1`, Node `26.13.1` |
+| Toolchain observed | Kotlin `2.5.0`, AGP `9.5.3`, Gradle `9.9.4`, `jvmToolchain(25)` (bytecode `JVM_17`), `compileSdk 37.1`, `minSdk 26`; host `java` OpenJDK `25.0.5.1`, Node `26.13.1` |
 | Reconciled against | `gradle/libs.versions.toml`, `settings.gradle.kts`, `.github/workflows/contract-guard.yml`, `.github/workflows/android-build.yml`, `CONTRIBUTING.md` |
 | Revisit when | Kotlin, AGP, Gradle, or Node pin changes in manifests or CI reports a deprecation |
 
