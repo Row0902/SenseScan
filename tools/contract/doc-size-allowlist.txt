@@ -1,0 +1,4 @@
+# Legacy Markdown documentation line ceiling ratchet (default ceiling: 200 lines).
+# Allowed to shrink or be removed (decompose into a Facade + sub-docs); NEVER allowed to grow.
+459 docs/INTEGRATION.es.md
+459 docs/INTEGRATION.md
