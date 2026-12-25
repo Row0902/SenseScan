@@ -133,13 +133,13 @@ class HelpSupportedCodesTest {
     @Config(qualifiers = "en")
     fun `the reading section explains a pdf with form fields in English`() = assertMentions(
         sectionText(3),
-        "If a PDF has form fields, SenseScan cannot read them yet and tells you a code may be inside.",
+        "If a PDF has form fields, Ariadna cannot read them yet and tells you a code may be inside.",
     )
 
     @Test
     @Config(qualifiers = "es")
     fun `the reading section explains a pdf with form fields in Spanish`() = assertMentions(
         sectionText(3),
-        "Si un PDF tiene campos de formulario, SenseScan todavía no puede leerlos y te avisa que podría haber un código adentro.",
+        "Si un PDF tiene campos de formulario, Ariadna todavía no puede leerlos y te avisa que podría haber un código adentro.",
     )
 }

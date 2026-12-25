@@ -195,11 +195,11 @@ class ContentDescriptionTest {
             es(ScannedContent.UpiPayment(payeeName = "Kiosco Prueba", amount = "1e999999999", currency = "INR", note = null)),
         )
         assertEquals(
-            "Payment code SenseScan cannot read; it is not known who the money goes to, QR code",
+            "Payment code Ariadna cannot read; it is not known who the money goes to, QR code",
             en(ScannedContent.UnreadablePayment),
         )
         assertEquals(
-            "Código de pago que SenseScan no puede leer; no se sabe a quién va el dinero, código QR",
+            "Código de pago que Ariadna no puede leer; no se sabe a quién va el dinero, código QR",
             es(ScannedContent.UnreadablePayment),
         )
     }

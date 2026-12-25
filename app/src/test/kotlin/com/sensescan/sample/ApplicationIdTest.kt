@@ -17,7 +17,7 @@ class ApplicationIdTest {
     @Test
     fun theInstalledPackageIsTheFinalApplicationId() {
         val context = ApplicationProvider.getApplicationContext<Context>()
-        assertEquals("io.github.martinbalda.sensescan", context.packageName)
+        assertEquals("io.github.row0902.ariadna", context.packageName)
     }
 
     @Test
@@ -28,6 +28,6 @@ class ApplicationIdTest {
 
     @Test
     fun theBuildConfigApplicationIdIsTheFinalApplicationId() {
-        assertEquals("io.github.martinbalda.sensescan", BuildConfig.APPLICATION_ID)
+        assertEquals("io.github.row0902.ariadna", BuildConfig.APPLICATION_ID)
     }
 }

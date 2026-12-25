@@ -23,7 +23,7 @@ object StoreGraphics {
     private const val ICON_SIZE = 512
     private const val FEATURE_WIDTH = 1024
     private const val FEATURE_HEIGHT = 500
-    private const val TITLE = "SenseScan"
+    private const val TITLE = "Ariadna"
     private const val TAGLINE = "Accessible code scanner"
 
     // An adaptive icon is a 108dp canvas of which the central 72dp are visible through the launcher mask.

@@ -70,7 +70,7 @@ class SenseScanWordingTest {
         assertEquals("Encontrado en la hoja Ventas", catalog.text(DocumentKeys.foundSheet, SPANISH, "Ventas"))
         assertEquals("Found on sheet Stock", catalog.text(DocumentKeys.foundSheet, ENGLISH, "Stock"))
         assertEquals("El PDF tiene contraseña. Ábrelo en otra aplicación, quita la contraseña y vuelve a intentarlo.", catalog.text(DocumentKeys.errorPassword, SPANISH))
-        assertEquals("No code found. This document has form fields SenseScan cannot read yet, and a code may be inside them. If you have it printed, scan it with the camera.", catalog.text(DocumentKeys.noCodeFormFields, ENGLISH))
+        assertEquals("No code found. This document has form fields Ariadna cannot read yet, and a code may be inside them. If you have it printed, scan it with the camera.", catalog.text(DocumentKeys.noCodeFormFields, ENGLISH))
     }
 
     @Test
@@ -362,7 +362,7 @@ class SenseScanWordingTest {
         assertEquals("Se encontró un código. Elige uno.", catalog.quantityText(OutcomeKeys.multipleFound, SPANISH, 1, 1))
         assertEquals("Se encontraron 3 códigos. Elige uno.", catalog.quantityText(OutcomeKeys.multipleFound, SPANISH, 3, 3))
         assertEquals("[cambio de dirección]", catalog.text(OutcomeKeys.hiddenMarkerDirection, SPANISH))
-        assertEquals("SenseScan does not make payments or transfers. To pay, open your bank or wallet app and scan the code from there.", catalog.text(OutcomeKeys.paymentNotice, ENGLISH))
+        assertEquals("Ariadna does not make payments or transfers. To pay, open your bank or wallet app and scan the code from there.", catalog.text(OutcomeKeys.paymentNotice, ENGLISH))
         assertEquals("Choose the network Casa in Wi-Fi settings.", catalog.text(OutcomeKeys.wifiChooseNetwork, ENGLISH, "Casa"))
         assertEquals("No hay ninguna app en este teléfono para hacer esto.", catalog.text(OutcomeKeys.noApp, SPANISH))
         assertEquals("Copied to the clipboard.", catalog.text(OutcomeKeys.copiedToClipboard, ENGLISH))

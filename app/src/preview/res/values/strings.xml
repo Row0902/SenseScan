@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- Launcher label of the preview build, installed next to the Play version. -->
-    <string name="preview_launcher_label">SenseScan preview</string>
+    <string name="preview_launcher_label">Ariadna preview</string>
 </resources>

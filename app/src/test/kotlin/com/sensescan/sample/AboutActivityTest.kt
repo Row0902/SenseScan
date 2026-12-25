@@ -101,7 +101,7 @@ class AboutActivityTest {
     fun `it has headings for each part`() {
         val headings = about().window.decorView.headings()
 
-        listOf("About SenseScan", "License", "Third-party components", "Privacy", "Contact").forEach {
+        listOf("About Ariadna", "License", "Third-party components", "Privacy", "Contact").forEach {
             assertTrue(headings.contains(it), "heading $it in $headings")
         }
     }
@@ -112,7 +112,7 @@ class AboutActivityTest {
         val activity = about()
 
         val title = view(activity, "aboutTitleHeading") as? TextView
-        assertEquals("About SenseScan", title?.text?.toString())
+        assertEquals("About Ariadna", title?.text?.toString())
         assertTrue(title != null && ViewCompat.isAccessibilityHeading(title))
         val icon = assertNotNull(view(activity, "appIcon") as? ImageView, "the icon is on the screen")
         assertNotNull(icon.drawable)
@@ -126,7 +126,7 @@ class AboutActivityTest {
     @Config(qualifiers = "es")
     fun `the first heading names the screen in Spanish`() {
         val title = view(about(), "aboutTitleHeading") as? TextView
-        assertEquals("Acerca de SenseScan", title?.text?.toString())
+        assertEquals("Acerca de Ariadna", title?.text?.toString())
     }
 
     @Test
@@ -152,8 +152,8 @@ class AboutActivityTest {
         @Suppress("DEPRECATION")
         val target = chooser.getParcelableExtra<Intent>(Intent.EXTRA_INTENT)!!
         assertEquals(Intent.ACTION_SENDTO, target.action)
-        assertEquals(Uri.parse("mailto:sensescan.app@gmail.com?subject=SenseScan"), target.data)
-        assertEquals("SenseScan", target.getStringExtra(Intent.EXTRA_SUBJECT))
+        assertEquals(Uri.parse("mailto:sensescan.app@gmail.com?subject=Ariadna"), target.data)
+        assertEquals("Ariadna", target.getStringExtra(Intent.EXTRA_SUBJECT))
         assertNull(target.getStringExtra(Intent.EXTRA_TEXT), "no body is prefilled")
     }
 
@@ -165,7 +165,7 @@ class AboutActivityTest {
             }
         }
         shadowOf(activity.packageManager).addResolveInfoForIntent(
-            Intent(Intent.ACTION_SENDTO, Uri.parse("mailto:sensescan.app@gmail.com?subject=SenseScan")), info,
+            Intent(Intent.ACTION_SENDTO, Uri.parse("mailto:sensescan.app@gmail.com?subject=Ariadna")), info,
         )
     }
 

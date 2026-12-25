@@ -14,7 +14,7 @@ import kotlin.test.assertEquals
 import kotlin.test.assertNotNull
 
 /**
- * The home screen ends with two buttons: the guide ("How to use SenseScan") and "About".
+ * The home screen ends with two buttons: the guide ("How to use Ariadna") and "About".
  * Ids are resolved by name, like [MainActivityHomeTest], so the assertions read as the contract.
  */
 @RunWith(RobolectricTestRunner::class)
@@ -39,7 +39,7 @@ class MainActivityGuideEntriesTest {
     fun `the guide and About buttons are named in English`() {
         val activity = home()
 
-        assertEquals("How to use SenseScan", button(activity, "helpButton")?.text?.toString())
+        assertEquals("How to use Ariadna", button(activity, "helpButton")?.text?.toString())
         assertEquals("About", button(activity, "aboutButton")?.text?.toString())
     }
 
@@ -48,7 +48,7 @@ class MainActivityGuideEntriesTest {
     fun `the guide and About buttons are named in Spanish`() {
         val activity = home()
 
-        assertEquals("Cómo usar SenseScan", button(activity, "helpButton")?.text?.toString())
+        assertEquals("Cómo usar Ariadna", button(activity, "helpButton")?.text?.toString())
         assertEquals("Acerca de", button(activity, "aboutButton")?.text?.toString())
     }
 

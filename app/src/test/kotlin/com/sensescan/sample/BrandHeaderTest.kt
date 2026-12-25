@@ -32,7 +32,7 @@ class BrandHeaderTest {
         assertNotNull(brand, "brand container")
         assertEquals(View.VISIBLE, brand.visibility)
         assertNotNull(icon.drawable, "brand icon")
-        assertEquals("SenseScan", name.text.toString())
+        assertEquals("Ariadna", name.text.toString())
         assertEquals(View.IMPORTANT_FOR_ACCESSIBILITY_NO_HIDE_DESCENDANTS, brand.importantForAccessibility)
         assertFalse(ViewCompat.isAccessibilityHeading(brand))
         assertFalse(ViewCompat.isAccessibilityHeading(name))
@@ -63,7 +63,7 @@ class BrandHeaderTest {
         val activity = open(MainActivity::class.java)
 
         val title = activity.findViewById<TextView>(R.id.mainTitleHeading)
-        assertEquals("SenseScan", title.text.toString())
+        assertEquals("Ariadna", title.text.toString())
         assertTrue(ViewCompat.isAccessibilityHeading(title))
         val icon = activity.findViewById<ImageView>(R.id.appBrandIcon)
         assertNotNull(icon.drawable, "brand icon")

@@ -1,9 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  H6: the launcher icon's foreground layer. Everything sits inside the 66dp safe zone
-  (21..87) of the 108dp adaptive canvas, so no launcher mask can crop it: white QR corner
-  marks (contrast 11.27:1 on the navy background) and amber sound waves #FFB74D
-  (6.51:1). The idea: find the code by sound.
+  Ariadna adaptive launcher icon foreground inside the 66dp safe zone (21..87) of the
+  108dp canvas. White QR corner marks (7.34:1 on #0A5E73), luminous Larimar inner wave
+  (#6FD6E6, 4.35:1), and Cuprite Amber center dot and outer waves (#FFB74D, 4.24:1).
 -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp"
@@ -21,12 +20,17 @@
         android:fillColor="#FFFFFF"
         android:pathData="M34,34 h6 v6 h-6 z M68,34 h6 v6 h-6 z M34,68 h6 v6 h-6 z" />
 
-    <!-- Sound waves spreading towards the free corner, where the fourth mark would be. -->
+    <!-- Sound waves radiating from the open corner: Larimar inner wave + Cuprite outer arcs. -->
     <path
         android:fillColor="#FFB74D"
         android:pathData="M52,49 a3,3 0 1 1 0,6 a3,3 0 1 1 0,-6 z" />
     <path
-        android:pathData="M62,52 A10,10 0 0 1 52,62 M70,52 A18,18 0 0 1 52,70 M78,52 A26,26 0 0 1 52,78"
+        android:pathData="M62,52 A10,10 0 0 1 52,62"
+        android:strokeColor="#6FD6E6"
+        android:strokeWidth="4"
+        android:strokeLineCap="round" />
+    <path
+        android:pathData="M70,52 A18,18 0 0 1 52,70 M78,52 A26,26 0 0 1 52,78"
         android:strokeColor="#FFB74D"
         android:strokeWidth="4"
         android:strokeLineCap="round" />

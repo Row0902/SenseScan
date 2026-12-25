@@ -59,7 +59,7 @@ class HiddenCharactersResultTest {
     @Test
     fun `an unreadable payment code says so, names nobody and gets the payment notice`() {
         assertEquals(
-            "Payment code SenseScan cannot read; it is not known who the money goes to, QR code",
+            "Payment code Ariadna cannot read; it is not known who the money goes to, QR code",
             sentence(ScannedContent.UnreadablePayment),
         )
         assertEquals(listOf("Format: QR code"), detailLinesFor(resources, ScannedContent.UnreadablePayment, BarcodeFormatName.QR_CODE))
@@ -70,7 +70,7 @@ class HiddenCharactersResultTest {
     @Test
     fun `an unreadable payment code is announced in Spanish`() {
         assertEquals(
-            "Código de pago que SenseScan no puede leer; no se sabe a quién va el dinero, código QR",
+            "Código de pago que Ariadna no puede leer; no se sabe a quién va el dinero, código QR",
             sentence(ScannedContent.UnreadablePayment),
         )
     }

@@ -22,9 +22,9 @@ class ResultNoticesTest {
     private val en = WordingLanguage.ENGLISH
     private val es = WordingLanguage.SPANISH
 
-    private val notice = "SenseScan does not make payments or transfers. " +
+    private val notice = "Ariadna does not make payments or transfers. " +
         "To pay, open your bank or wallet app and scan the code from there."
-    private val noticeEs = "SenseScan no hace pagos ni transferencias. " +
+    private val noticeEs = "Ariadna no hace pagos ni transferencias. " +
         "Para pagar, abre la app de tu banco o billetera y escanea el código desde ahí."
 
     private val emv = ScannedContent.Payment(merchantName = "Corner Store", city = null, amount = "42.50", currencyCode = "840")

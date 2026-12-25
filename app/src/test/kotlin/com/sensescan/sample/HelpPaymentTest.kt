@@ -7,7 +7,7 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
 
-/** 1.5: the guide answers "Can I pay with SenseScan?" with the same words the result screens use. */
+/** 1.5: the guide answers "Can I pay with Ariadna?" with the same words the result screens use. */
 @RunWith(RobolectricTestRunner::class)
 class HelpPaymentTest {
 
@@ -19,9 +19,9 @@ class HelpPaymentTest {
     fun `the English guide answers whether SenseScan can pay`() {
         val all = paragraphs()
 
-        val answer = all.single { it.startsWith("Can I pay with SenseScan?") }
+        val answer = all.single { it.startsWith("Can I pay with Ariadna?") }
         assertEquals(
-            "Can I pay with SenseScan? No. SenseScan does not make payments or transfers. " +
+            "Can I pay with Ariadna? No. Ariadna does not make payments or transfers. " +
                 "To pay, open your bank or wallet app and scan the code from there.",
             answer,
         )
@@ -33,9 +33,9 @@ class HelpPaymentTest {
     fun `the Spanish guide answers whether SenseScan can pay`() {
         val all = paragraphs()
 
-        val answer = all.single { it.startsWith("¿Puedo pagar con SenseScan?") }
+        val answer = all.single { it.startsWith("¿Puedo pagar con Ariadna?") }
         assertEquals(
-            "¿Puedo pagar con SenseScan? No. SenseScan no hace pagos ni transferencias. " +
+            "¿Puedo pagar con Ariadna? No. Ariadna no hace pagos ni transferencias. " +
                 "Para pagar, abre la app de tu banco o billetera y escanea el código desde ahí.",
             answer,
         )

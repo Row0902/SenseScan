@@ -75,7 +75,7 @@
     <!-- No caller is waiting for a result, so the one-code outcome copies instead. -->
     <string name="sensescan_image_scan_copy_button">Copy</string>
     <!-- Label attached to the clipboard entry itself; not shown by Android 12. -->
-    <string name="sensescan_clipboard_label">SenseScan</string>
+    <string name="sensescan_clipboard_label">Ariadna</string>
     <!-- Copy of a Wi-Fi network adds the password on its own line. -->
     <string name="sensescan_copy_wifi_password">Password: %1$s</string>
     <!-- "Show password" on a Wi-Fi result opens a dialog; the heading names the network. -->
