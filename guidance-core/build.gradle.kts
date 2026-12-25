@@ -5,14 +5,17 @@ plugins {
 }
 
 kotlin {
-    jvmToolchain(17)
+    jvmToolchain(25)
 
     compilerOptions {
-        // PlatformLocale is an expect class (a type alias to java.util.Locale on the JVM).
         freeCompilerArgs.add("-Xexpect-actual-classes")
     }
 
-    jvm()
+    jvm {
+        compilerOptions {
+            jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17)
+        }
+    }
     // The iOS app links the core as one static XCFramework, built on
     // the macOS CI because Windows cannot build Apple targets.
     val coreFramework = XCFramework("SenseScanCore")

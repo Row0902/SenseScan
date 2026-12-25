@@ -2,7 +2,6 @@ import java.util.Properties
 
 plugins {
     alias(libs.plugins.androidApplication)
-    alias(libs.plugins.kotlinAndroid)
 }
 
 // The upload key lives outside the repository. keystore.properties (git-ignored, written
@@ -14,12 +13,16 @@ val releaseSigning: Properties? = rootProject.file("keystore.properties")
 
 android {
     namespace = "com.sensescan.sample"
-    compileSdk = 36
+    compileSdk {
+        version = release(37) {
+            minorApiLevel = 1
+        }
+    }
 
     defaultConfig {
         applicationId = "io.github.row0902.ariadna"
         minSdk = 26
-        targetSdk = 36
+        targetSdk = 37
         versionCode = 15
         versionName = "1.6.5"
     }
@@ -76,7 +79,10 @@ android {
 }
 
 kotlin {
-    jvmToolchain(17)
+    jvmToolchain(25)
+    compilerOptions {
+        jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17)
+    }
 }
 
 dependencies {
@@ -92,7 +98,8 @@ dependencies {
     implementation(libs.androidx.appcompat)
     implementation(libs.androidx.browser)
 
-    testImplementation(kotlin("test"))
+    testImplementation(kotlin("test-junit"))
+    testImplementation(libs.junit)
     // H1: JVM tests of the activities (same Robolectric and androidx.test versions as
     // :ui-android), which need the module's own resources on the test classpath.
     testImplementation(libs.robolectric)

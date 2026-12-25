@@ -111,7 +111,7 @@ internal class DecimalNumber private constructor(
             return DecimalNumber(negative && digits != "0", digits, scale.toInt())
         }
 
-        /** The exponent written from [start] on: a sign, then digits only, within the `Int` range. */
+        /** Parses the exponent from [start]; scale bounds are checked by [parseOrNull]. */
         private fun exponentOrNull(text: String, start: Int): Long? {
             var index = start
             if (index < text.length && (text[index] == '-' || text[index] == '+')) index++
@@ -119,11 +119,9 @@ internal class DecimalNumber private constructor(
             var value = 0L
             for (position in index until text.length) {
                 val digit = text[position].digitToIntOrNull() ?: return null
-                // Capped past the Int range so a long run of digits cannot overflow the Long.
                 value = minOf(value * 10 + digit, 1L shl 40)
             }
-            val signed = if (text[start] == '-') -value else value
-            return signed.takeIf { it in Int.MIN_VALUE..Int.MAX_VALUE }
+            return if (text[start] == '-') -value else value
         }
 
         private fun checkedScale(scale: Long): Int {

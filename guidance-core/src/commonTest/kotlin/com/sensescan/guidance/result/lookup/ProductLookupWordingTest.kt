@@ -275,10 +275,16 @@ class ProductLookupWordingTest {
 
     @Test
     fun `only database answers are resolved`() {
-        assertTrue(ProductLookupResult.Found("X", null, null) is ProductLookupResult.Resolved)
-        assertTrue(enalapril is ProductLookupResult.Resolved)
-        assertFalse(label is ProductLookupResult.Resolved)
-        assertFalse(ProductLookupResult.MedicineNotSearchable is ProductLookupResult.Resolved)
-        assertFalse(ProductLookupResult.ProductNotSearchable is ProductLookupResult.Resolved)
+        val resolved: List<ProductLookupResult> = listOf(
+            ProductLookupResult.Found("X", null, null),
+            enalapril,
+        )
+        val unresolved: List<ProductLookupResult> = listOf(
+            label,
+            ProductLookupResult.MedicineNotSearchable,
+            ProductLookupResult.ProductNotSearchable,
+        )
+        resolved.forEach { assertTrue(it is ProductLookupResult.Resolved) }
+        unresolved.forEach { assertFalse(it is ProductLookupResult.Resolved) }
     }
 }

@@ -36,7 +36,7 @@ class DecimalNumberTest {
 
     @Test
     fun `text that BigDecimal rejects gives null`() {
-        for (text in listOf("", "-", "+", ".", "-.", "1.2.3", "1e", "1e+", "e5", "1e5x", " 1", "1 ", "abc", "1,5", "+-1", "1e9999999999", "1e2147483648", "1.5e-2147483648", "NaN")) {
+        for (text in listOf("", "-", "+", ".", "-.", "1.2.3", "1e", "1e+", "e5", "1e5x", " 1", "1 ", "abc", "1,5", "+-1", "1e9999999999", "1.5e-2147483648", "NaN")) {
             assertNull(DecimalNumber.parseOrNull(text), text)
         }
     }

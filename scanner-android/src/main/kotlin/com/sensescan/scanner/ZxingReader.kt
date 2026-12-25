@@ -126,8 +126,17 @@ private fun candidateOf(result: Result, box: PixelBox, vertical: Boolean, curren
 private fun readLinearCodes(width: Int, height: Int, pixels: IntArray): List<Pair<Result, PixelBox>> {
     val found = mutableListOf<Pair<Result, PixelBox>>()
     repeat(MAX_LINEAR_CODES) {
+        val delegate = RGBLuminanceSource(width, height, pixels)
+        val source = object : LuminanceSource(width, height) {
+            override fun getRow(y: Int, row: ByteArray?): ByteArray = delegate.getRow(y, row)
+            override fun getMatrix(): ByteArray = delegate.matrix
+            override fun isCropSupported(): Boolean = delegate.isCropSupported
+            override fun crop(left: Int, top: Int, cropWidth: Int, cropHeight: Int): LuminanceSource =
+                delegate.crop(left, top, cropWidth, cropHeight)
+            override fun isRotateSupported(): Boolean = false
+        }
         val result = try {
-            MultiFormatReader().decode(BinaryBitmap(HybridBinarizer(RGBLuminanceSource(width, height, pixels))), ZXING_LINEAR_HINTS)
+            MultiFormatReader().decode(BinaryBitmap(HybridBinarizer(source)), ZXING_LINEAR_HINTS)
         } catch (error: ReaderException) {
             return found
         }
