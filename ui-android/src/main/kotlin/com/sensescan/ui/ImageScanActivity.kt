@@ -1405,10 +1405,11 @@ class ImageScanActivity : AppCompatActivity() {
      */
     internal fun showOpenLinkDialog(link: ScannedContent.WebLink) {
         AlertDialog.Builder(this)
+            .setTitle(ContentActions.openLinkDialogTitle(resources, link))
             .setMessage(ContentActions.openLinkDialogMessage(resources, link, chosenLinkApp?.nameFor(link.url)))
             .setPositiveButton(R.string.sensescan_open_link_dialog_open) { _, _ -> pdfLinkFlow.open(link.url) }
             .setNegativeButton(R.string.sensescan_open_link_dialog_cancel, null)
-            .show()
+            .showWithHeadingTitle()
     }
 
     /** See [ScanActivity.openLinkInBrowser]. */

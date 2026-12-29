@@ -167,6 +167,20 @@ internal object ContentActions {
      * it found and [LinkWarning.LOOKALIKE_BRAND] naming the brand it found, both
      * through [warningMessage].
      */
+    /**
+     * The heading title for the "Open link" confirmation: a plain link and a warned
+     * link are told apart before the message is read, so the warning is not the
+     * first thing a screen-reader user has to piece together from the body.
+     */
+    fun openLinkDialogTitle(resources: Resources, link: ScannedContent.WebLink): String =
+        resources.getString(
+            if (linkWarningSentences(resources, link.url).isEmpty()) {
+                R.string.sensescan_open_link_dialog_title
+            } else {
+                R.string.sensescan_open_link_dialog_title_warning
+            },
+        )
+
     fun openLinkDialogMessage(resources: Resources, link: ScannedContent.WebLink, opensIn: String? = null): String {
         val message = StringBuilder(
             resources.getString(R.string.sensescan_open_link_message, link.registrableDomain ?: link.host),
