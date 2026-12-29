@@ -42,6 +42,8 @@
     <!-- "Open link" confirmation: the real host, then one sentence per warning. -->
     <string name="sensescan_open_link_message">You are about to open %1$s.</string>
     <string name="sensescan_open_link_in_app">It opens in the %1$s app.</string>
+    <string name="sensescan_open_link_dialog_title">Open link?</string>
+    <string name="sensescan_open_link_dialog_title_warning">Warning: check this link</string>
     <string name="sensescan_open_link_dialog_open">Open</string>
     <string name="sensescan_open_link_dialog_cancel">Cancel</string>
 
